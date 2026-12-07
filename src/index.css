@@ -1,111 +1,178 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
+@import "tailwindcss";
 body {
-  margin: 0;
+  font-family: "Instrument Sans", sans-serif;
+  background-color: #faf7f2;
+  color: #181224;
+  overflow-x: clip;
 }
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-display {
+  font-family: "Bricolage Grotesque", sans-serif;
 }
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+@keyframes avvistraMarqueeLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+@keyframes avvistraMarqueeRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
   }
 }
-p {
-  margin: 0;
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: avvistraMarqueeLeft 22s linear infinite;
 }
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: avvistraMarqueeRight 24s linear infinite;
 }
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+@keyframes avvistraFloatLeft {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-1deg);
+  }
+}
+@keyframes avvistraFloatLeftAlt {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(9px) rotate(4deg);
+  }
+}
+@keyframes avvistraFloatRight {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(3deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1deg);
+  }
+}
+@keyframes avvistraFloatRightAlt {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(-4deg);
+  }
+}
+.animate-float-left {
+  animation: avvistraFloatLeft 5s ease-in-out infinite;
+}
+.animate-float-left-alt {
+  animation: avvistraFloatLeftAlt 6.2s ease-in-out infinite;
+}
+.animate-float-right {
+  animation: avvistraFloatRight 5.6s ease-in-out infinite;
+}
+.animate-float-right-alt {
+  animation: avvistraFloatRightAlt 6.6s ease-in-out infinite;
+}
+@keyframes avvistraPageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-page-enter {
+  animation: avvistraPageEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes avvistraTabFade {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-tab-fade {
+  animation: avvistraTabFade 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(48px) scale(0.96);
+  transition:
+    opacity 750ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: none;
+}
+section .rounded-3xl:not(.sticky):not(#request-portal):not(:has(form)),
+section .rounded-2xl:not(.sticky):not(#request-portal):not(:has(form)),
+section
+  [class*="rounded-[2"]:not(.sticky):not(#request-portal):not(:has(form)) {
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubicbezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+section .rounded-3xl:not(.sticky):not(#request-portal):not(:has(form)):hover,
+section .rounded-2xl:not(.sticky):not(#request-portal):not(:has(form)):hover,
+section
+  [class*="rounded-[2"]:not(.sticky):not(#request-portal):not(
+    :has(form)
+  ):hover {
+  transform: translateY(-5px) scale(1.012);
+  box-shadow: 0 20px 38px -12px rgba(62, 0, 103, 0.24);
+}
+section h1,
+section h2,
+section h3 {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms ease;
+}
+section h1:hover,
+section h2:hover,
+section h3:hover {
+  transform: translateX(4px);
+}
+#request-portal h2:hover,
+form h1:hover,
+form h2:hover,
+form h3:hover {
+  transform: none;
+}
+section button:not(:disabled),
+section a {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubicbezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+section button:not(:disabled):hover {
+  transform: translateY(-3px) scale(1.02);
+}
+section button:not(:disabled):active {
+  transform: scale(0.95);
 }
