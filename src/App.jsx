@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import SeoLab from "./components/SeoLab";
 import ServicesStepper from "./components/ServicesStepper";
 import HeroDeck from "./components/HeroDeck";
 import ImpactMarquee from "./components/ImpactMarquee";
@@ -87,6 +88,7 @@ export default function App() {
           <>
             <HeroDeck scrollToSection={scrollToSection} />
             <ImpactMarquee />
+            <SeoLab />
             <ServicesStepper openPage={openPage} />
           </>
         ) : (
