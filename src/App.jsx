@@ -6,6 +6,7 @@ import ImpactMarquee from "./components/ImpactMarquee";
 import ServicesStepper from "./components/ServicesStepper";
 import SeoLab from "./components/SeoLab";
 import ScholarsSection from "./components/ScholarsSection";
+import ReviewsDeck from "./components/ReviewsDeck";
 import Footer from "./components/Footer";
 
 export default function App() {
@@ -111,6 +112,7 @@ export default function App() {
             <ServicesStepper openPage={openPage} />
             <SeoLab showToast={showToast} />
             <ScholarsSection openPage={openPage} showToast={showToast} />
+            <ReviewsDeck />
           </>
         ) : (
           <section
