@@ -204,7 +204,7 @@ export default function ScholarsSection({ openPage, showToast }) {
               </div>
               <div className="p-4 sm:p-5 space-y-1.5">
                 <h3 className="text-xl font-black text-[#FFCE1F]">
-                  Avvistra Scholars • Digital Marketing &amp; SEO
+                  Avvistra Scholars Cohort 1
                 </h3>
                 <p className="text-xs sm:text-sm text-[#E9DDF5] leading-relaxed">
                   Featuring Olajide Stephanie, Oseghale Eseohe, Oludare Junia,
@@ -236,7 +236,7 @@ export default function ScholarsSection({ openPage, showToast }) {
               </div>
               <div className="p-4 sm:p-5 space-y-1.5">
                 <h3 className="text-xl font-black text-[#FFCE1F]">
-                  Same Cohort • Content Creation &amp; SEO Writing
+                  Same Cohort
                 </h3>
                 <p className="text-xs sm:text-sm text-[#E9DDF5] leading-relaxed">
                   Featuring Bukola Adewale, Oluwabusayo Makinde, David Gift,
@@ -290,7 +290,7 @@ export default function ScholarsSection({ openPage, showToast }) {
                     onClick={() => openPage("verify")}
                     className="px-4 py-2 rounded-full text-xs font-extrabold bg-[#3E0067] text-white"
                   >
-                    Verify Cert
+                    Verify Certificate
                   </button>
                 </div>
               </div>
@@ -308,8 +308,7 @@ export default function ScholarsSection({ openPage, showToast }) {
                 6-Week SEO &amp; Remote Readiness Curriculum
               </h2>
               <p className="text-sm text-[#4B3B63] mt-1">
-                Explore each track below and submit your cohort application on
-                the right.
+                Explore each track below and submit your cohort application.
               </p>
             </div>
 
