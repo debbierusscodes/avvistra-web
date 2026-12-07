@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
-import SeoLab from "./components/SeoLab";
-import ServicesStepper from "./components/ServicesStepper";
-import HeroDeck from "./components/HeroDeck";
-import ImpactMarquee from "./components/ImpactMarquee";
 import SplashScreen from "./components/SplashScreen";
 import Navbar from "./components/Navbar";
+import HeroDeck from "./components/HeroDeck";
+import ImpactMarquee from "./components/ImpactMarquee";
+import ServicesStepper from "./components/ServicesStepper";
+import SeoLab from "./components/SeoLab";
+import ScholarsSection from "./components/ScholarsSection";
 import Footer from "./components/Footer";
 
 export default function App() {
@@ -26,6 +27,12 @@ export default function App() {
 
   const [activePage, setActivePage] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [toast, setToast] = useState(null);
+
+  const showToast = (message, type = "success") => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 3200);
+  };
 
   useEffect(() => {
     if (isSplashVisible) return;
@@ -75,6 +82,19 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#181224] flex flex-col">
       {isSplashVisible && <SplashScreen progress={splashProgress} />}
+
+      {toast && (
+        <div
+          className={`fixed bottom-5 right-5 z-50 px-5 py-3 rounded-2xl text-xs font-extrabold shadow-xl ${
+            toast.type === "error"
+              ? "bg-rose-600 text-white"
+              : "bg-[#3E0067] text-[#FFCE1F]"
+          }`}
+        >
+          {toast.message}
+        </div>
+      )}
+
       <Navbar
         activePage={activePage}
         openPage={openPage}
@@ -88,8 +108,9 @@ export default function App() {
           <>
             <HeroDeck scrollToSection={scrollToSection} />
             <ImpactMarquee />
-            <SeoLab />
             <ServicesStepper openPage={openPage} />
+            <SeoLab showToast={showToast} />
+            <ScholarsSection openPage={openPage} showToast={showToast} />
           </>
         ) : (
           <section
