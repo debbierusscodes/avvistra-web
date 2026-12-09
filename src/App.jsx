@@ -12,6 +12,7 @@ import ReviewsDeck from "./components/ReviewsDeck";
 import { VERIFIED_CERTIFICATES } from "./data/talentPoolData";
 import OurStoryPage from "./pages/OurStoryPage";
 import VerifyCertPage from "./pages/VerifyCertPage";
+import JobsPortalPage from "./pages/JobsPortalPage";
 
 export default function App() {
   const [isSplashVisible, setIsSplashVisible] = useState(true);
@@ -156,6 +157,12 @@ export default function App() {
             setCertQuery={setCertQuery}
             certLookupResult={certLookupResult}
             certNotFound={certNotFound}
+            runCertificateLookup={runCertificateLookup}
+          />
+        ) : activePage === "jobs" ? (
+          <JobsPortalPage
+            openPage={openPage}
+            setCertQuery={setCertQuery}
             runCertificateLookup={runCertificateLookup}
           />
         ) : (
