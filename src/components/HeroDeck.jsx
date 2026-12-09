@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { HERO_DECK_CARDS } from "../data/heroData";
 
 export default function HeroDeck({ scrollToSection }) {
@@ -7,6 +7,7 @@ export default function HeroDeck({ scrollToSection }) {
   const [dragStartX, setDragStartX] = useState(null);
   const [dragOffsetX, setDragOffsetX] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const didSwipeRef = useRef(false);
 
   const nextDeckCard = () =>
     setActiveCardIndex((prev) => (prev + 1) % HERO_DECK_CARDS.length);
@@ -16,21 +17,33 @@ export default function HeroDeck({ scrollToSection }) {
     );
 
   const onPointerDown = (e) => {
-    e.currentTarget.setPointerCapture?.(e.pointerId);
+    didSwipeRef.current = false;
     setDragStartX(e.clientX);
     setIsDragging(true);
   };
+
   const onPointerMove = (e) => {
     if (!isDragging || dragStartX === null) return;
-    setDragOffsetX(e.clientX - dragStartX);
+    const offset = e.clientX - dragStartX;
+    if (Math.abs(offset) > 10) didSwipeRef.current = true;
+    setDragOffsetX(offset);
   };
+
   const onPointerUp = () => {
     if (!isDragging) return;
-    if (dragOffsetX < -45 || Math.abs(dragOffsetX) < 10) nextDeckCard();
+    if (dragOffsetX < -45) nextDeckCard();
     else if (dragOffsetX > 45) prevDeckCard();
     setDragStartX(null);
     setDragOffsetX(0);
     setIsDragging(false);
+  };
+
+  const handleCardClick = () => {
+    if (didSwipeRef.current) {
+      didSwipeRef.current = false;
+      return;
+    }
+    nextDeckCard();
   };
 
   return (
@@ -121,7 +134,7 @@ export default function HeroDeck({ scrollToSection }) {
                 <div
                   key={card.id}
                   onPointerDown={isFront ? onPointerDown : undefined}
-                  onClick={!isFront ? nextDeckCard : undefined}
+                  onClick={handleCardClick}
                   style={{
                     zIndex: len - pos,
                     transform: transformStyle,
@@ -155,7 +168,11 @@ export default function HeroDeck({ scrollToSection }) {
                   </div>
                   <div className="my-auto space-y-2">
                     <p
-                      className={`text-4xl font-black ${card.theme === "purple" ? "text-[#FFCE1F]" : "text-[#3E0067]"}`}
+                      className={`text-4xl font-black ${
+                        card.theme === "purple"
+                          ? "text-[#FFCE1F]"
+                          : "text-[#3E0067]"
+                      }`}
                     >
                       {card.stat}
                     </p>
@@ -163,7 +180,11 @@ export default function HeroDeck({ scrollToSection }) {
                       {card.title}
                     </h3>
                     <p
-                      className={`text-xs leading-relaxed ${card.theme === "purple" ? "text-[#E4D5F3]" : "text-[#4B3B63]"}`}
+                      className={`text-xs leading-relaxed ${
+                        card.theme === "purple"
+                          ? "text-[#E4D5F3]"
+                          : "text-[#4B3B63]"
+                      }`}
                     >
                       {card.description}
                     </p>
@@ -176,20 +197,39 @@ export default function HeroDeck({ scrollToSection }) {
               );
             })}
           </div>
-          <div className="flex items-center gap-2 mt-10">
-            {HERO_DECK_CARDS.map((c, idx) => (
-              <button
-                key={c.id}
-                type="button"
-                aria-label={`Show card ${idx + 1}`}
-                onClick={() => setActiveCardIndex(idx)}
-                className={`h-2.5 rounded-full transition-all ${
-                  activeCardIndex === idx
-                    ? "w-7 bg-[#3E0067]"
-                    : "w-2.5 bg-[#D5BEEB]"
-                }`}
-              />
-            ))}
+
+          <div className="flex items-center gap-3 mt-10">
+            <button
+              type="button"
+              aria-label="Previous card"
+              onClick={prevDeckCard}
+              className="w-8 h-8 rounded-full bg-white border border-[#E7DFF0] text-[#3E0067] flex items-center justify-center hover:border-[#3E0067] transition"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+            </button>
+            <div className="flex items-center gap-2">
+              {HERO_DECK_CARDS.map((c, idx) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  aria-label={`Show card ${idx + 1}`}
+                  onClick={() => setActiveCardIndex(idx)}
+                  className={`h-2.5 rounded-full transition-all ${
+                    activeCardIndex === idx
+                      ? "w-7 bg-[#3E0067]"
+                      : "w-2.5 bg-[#D5BEEB]"
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              aria-label="Next card"
+              onClick={nextDeckCard}
+              className="w-8 h-8 rounded-full bg-[#3E0067] text-white flex items-center justify-center hover:bg-[#2A0047] transition"
+            >
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
       </div>
