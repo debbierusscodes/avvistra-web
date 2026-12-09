@@ -1,62 +1,84 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 import SplashScreen from "./components/SplashScreen";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import HeroDeck from "./components/HeroDeck";
 import ImpactMarquee from "./components/ImpactMarquee";
 import ServicesStepper from "./components/ServicesStepper";
 import SeoLab from "./components/SeoLab";
 import ScholarsSection from "./components/ScholarsSection";
 import ReviewsDeck from "./components/ReviewsDeck";
-import Footer from "./components/Footer";
+import { VERIFIED_CERTIFICATES } from "./data/talentPoolData";
+import OurStoryPage from "./pages/OurStoryPage";
+import VerifyCertPage from "./pages/VerifyCertPage";
 
 export default function App() {
   const [isSplashVisible, setIsSplashVisible] = useState(true);
-  const [splashProgress, setSplashProgress] = useState(15);
-
-  useEffect(() => {
-    const t1 = setTimeout(() => setSplashProgress(55), 320);
-    const t2 = setTimeout(() => setSplashProgress(90), 820);
-    const t3 = setTimeout(() => setSplashProgress(100), 1200);
-    const done = setTimeout(() => setIsSplashVisible(false), 1500);
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-      clearTimeout(done);
-    };
-  }, []);
-
+  const [splashProgress, setSplashProgress] = useState(12);
   const [activePage, setActivePage] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toast, setToast] = useState(null);
 
-  const showToast = (message, type = "success") => {
-    setToast({ message, type });
-    setTimeout(() => setToast(null), 3200);
+  const [certQuery, setCertQuery] = useState("");
+  const [certLookupResult, setCertLookupResult] = useState(null);
+  const [certNotFound, setCertNotFound] = useState(false);
+
+  const showToast = (msg, type = "success") => {
+    setToast({ msg, type });
+    setTimeout(() => setToast(null), 3500);
   };
 
   useEffect(() => {
-    if (isSplashVisible) return;
-    const targets = Array.from(document.querySelectorAll("[data-reveal]"));
-    if (targets.length === 0) return;
+    const t1 = setTimeout(() => setSplashProgress(55), 250);
+    const t2 = setTimeout(() => setSplashProgress(100), 900);
+    const t3 = setTimeout(() => setIsSplashVisible(false), 1500);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+    };
+  }, []);
 
-    const revealEl = (el) => el.setAttribute("data-reveal", "visible");
+  useEffect(() => {
+    if (isSplashVisible) return;
+
     const checkInView = () => {
-      const vh =
-        window.innerHeight || document.documentElement.clientHeight || 800;
-      targets.forEach((el) => {
-        if (el.getAttribute("data-reveal") === "visible") return;
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      document.querySelectorAll("[data-reveal]").forEach((el) => {
         const rect = el.getBoundingClientRect();
-        if (rect.top < vh * 0.9 && rect.bottom > 0) revealEl(el);
+        if (rect.top < vh * 0.94 && rect.bottom > 0) {
+          el.setAttribute("data-reveal", "visible");
+        }
       });
     };
 
     checkInView();
     window.addEventListener("scroll", checkInView, true);
     window.addEventListener("resize", checkInView);
+
+    let observer = null;
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.setAttribute("data-reveal", "visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 },
+      );
+      document.querySelectorAll("[data-reveal]").forEach((el) => {
+        if (el.getAttribute("data-reveal") !== "visible") observer.observe(el);
+      });
+    }
+
     return () => {
       window.removeEventListener("scroll", checkInView, true);
       window.removeEventListener("resize", checkInView);
+      if (observer) observer.disconnect();
     };
   }, [isSplashVisible, activePage]);
 
@@ -66,36 +88,47 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const scrollToSection = (id) => {
+  const scrollToSection = (sectionId) => {
     setMobileMenuOpen(false);
     if (activePage !== "home") {
       setActivePage("home");
-      setTimeout(
-        () =>
-          document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }),
-        80,
-      );
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 120);
     } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
     }
   };
 
+  const runCertificateLookup = (rawId) => {
+    const cleanId = rawId.trim().toUpperCase();
+    if (!cleanId) {
+      showToast("Please enter a Certificate ID.", "error");
+      return;
+    }
+    const found = VERIFIED_CERTIFICATES[cleanId];
+    if (found) {
+      setCertLookupResult(found);
+      setCertNotFound(false);
+      showToast(`Verified credential for ${found.name}`);
+    } else {
+      setCertLookupResult(null);
+      setCertNotFound(true);
+      showToast(`No certificate found for "${cleanId}"`, "error");
+    }
+  };
+
+  if (isSplashVisible) {
+    return <SplashScreen progress={splashProgress} />;
+  }
+
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#181224] flex flex-col">
-      {isSplashVisible && <SplashScreen progress={splashProgress} />}
-
-      {toast && (
-        <div
-          className={`fixed bottom-5 right-5 z-50 px-5 py-3 rounded-2xl text-xs font-extrabold shadow-xl ${
-            toast.type === "error"
-              ? "bg-rose-600 text-white"
-              : "bg-[#3E0067] text-[#FFCE1F]"
-          }`}
-        >
-          {toast.message}
-        </div>
-      )}
-
+    <div
+      className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#181224] selection:bg-[#FFCE1F] selection:text-[#3E0067]"
+      style={{ fontFamily: "'Instrument Sans', sans-serif", overflowX: "clip" }}
+    >
       <Navbar
         activePage={activePage}
         openPage={openPage}
@@ -114,19 +147,47 @@ export default function App() {
             <ScholarsSection openPage={openPage} showToast={showToast} />
             <ReviewsDeck />
           </>
+        ) : activePage === "story" ? (
+          <OurStoryPage openPage={openPage} />
+        ) : activePage === "verify" ? (
+          <VerifyCertPage
+            openPage={openPage}
+            certQuery={certQuery}
+            setCertQuery={setCertQuery}
+            certLookupResult={certLookupResult}
+            certNotFound={certNotFound}
+            runCertificateLookup={runCertificateLookup}
+          />
         ) : (
-          <section
-            data-reveal=""
-            className="max-w-6xl mx-auto px-4 sm:px-6 py-20 text-center"
-          >
-            <h1 className="text-3xl font-black text-[#3E0067]">
-              Active Page: {activePage.toUpperCase()}
-            </h1>
+          <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20 text-center">
+            <h2 className="text-2xl font-black text-[#3E0067] uppercase">
+              {activePage}
+            </h2>
+            <p className="text-sm text-[#4B3B63] mt-2">
+              This page will be built soon.
+            </p>
           </section>
         )}
       </main>
 
       <Footer openPage={openPage} scrollToSection={scrollToSection} />
+
+      {toast && (
+        <div
+          className={`fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold flex items-center gap-2 ${
+            toast.type === "error"
+              ? "bg-rose-50 border-rose-200 text-rose-800"
+              : "bg-[#3E0067] border-[#2A0047] text-white"
+          }`}
+        >
+          {toast.type === "error" ? (
+            <AlertCircle className="w-4 h-4 shrink-0" />
+          ) : (
+            <CheckCircle2 className="w-4 h-4 text-[#FFCE1F] shrink-0" />
+          )}
+          <span>{toast.msg}</span>
+        </div>
+      )}
     </div>
   );
 }
