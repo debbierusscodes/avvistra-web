@@ -1114,10 +1114,18 @@ export default function StudentLmsPage({
 
   if (authLoading) {
     return (
-      <div className="min-h-[70vh] bg-[#FAF7F2] flex items-center justify-center px-6">
-        <div className="text-[#3E0067] font-semibold text-lg">
-          Loading Avvistra LMS...
+      <div className="min-h-[70vh] bg-[#FAF7F2] flex flex-col items-center justify-center gap-4 px-6">
+        <div className="relative flex items-center justify-center">
+          <div className="w-14 h-14 rounded-full border-4 border-[#3E0067]/20 border-t-[#3E0067] animate-spin" />
+          <img
+            src="/assets/avvistra-mark.png"
+            alt="Avvistra"
+            className="w-7 h-7 object-contain absolute"
+          />
         </div>
+        <p className="text-[#3E0067] font-bold text-sm tracking-wide">
+          Syncing your Avvistra LMS workspace...
+        </p>
       </div>
     );
   }

@@ -15,10 +15,20 @@ import VerifyCertPage from "./pages/VerifyCertPage";
 import JobsPortalPage from "./pages/JobsPortalPage";
 import StudentLmsPage from "./pages/StudentLmsPage";
 
+const VALID_PAGES = ["home", "story", "verify", "jobs", "lms"];
+
+function getInitialPage() {
+  const hash = window.location.hash.replace("#", "").trim();
+  return VALID_PAGES.includes(hash) ? hash : "home";
+}
+
 export default function App() {
-  const [isSplashVisible, setIsSplashVisible] = useState(true);
+  const [activePage, setActivePage] = useState(() => getInitialPage());
+  const [isSplashVisible, setIsSplashVisible] = useState(() => {
+    if (getInitialPage() === "lms") return false;
+    return !sessionStorage.getItem("avvistra_splash_seen");
+  });
   const [splashProgress, setSplashProgress] = useState(12);
-  const [activePage, setActivePage] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toast, setToast] = useState(null);
 
@@ -32,14 +42,26 @@ export default function App() {
   };
 
   useEffect(() => {
+    if (!isSplashVisible) return undefined;
     const t1 = setTimeout(() => setSplashProgress(55), 250);
     const t2 = setTimeout(() => setSplashProgress(100), 900);
-    const t3 = setTimeout(() => setIsSplashVisible(false), 1500);
+    const t3 = setTimeout(() => {
+      sessionStorage.setItem("avvistra_splash_seen", "true");
+      setIsSplashVisible(false);
+    }, 1500);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);
     };
+  }, [isSplashVisible]);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setActivePage(getInitialPage());
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
   useEffect(() => {
@@ -86,6 +108,7 @@ export default function App() {
 
   const openPage = (page) => {
     setActivePage(page);
+    window.history.replaceState(null, "", page === "home" ? "#" : `#${page}`);
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -94,6 +117,7 @@ export default function App() {
     setMobileMenuOpen(false);
     if (activePage !== "home") {
       setActivePage("home");
+      window.history.replaceState(null, "", "#");
       setTimeout(() => {
         const el = document.getElementById(sectionId);
         if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -168,7 +192,11 @@ export default function App() {
             runCertificateLookup={runCertificateLookup}
           />
         ) : activePage === "lms" ? (
-          <StudentLmsPage showToast={showToast} />
+          <StudentLmsPage
+            showToast={showToast}
+            openPage={openPage}
+            scrollToSection={scrollToSection}
+          />
         ) : (
           <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20 text-center">
             <h2 className="text-2xl font-black text-[#3E0067] uppercase">
