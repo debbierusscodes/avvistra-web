@@ -13,6 +13,7 @@ import { VERIFIED_CERTIFICATES } from "./data/talentPoolData";
 import OurStoryPage from "./pages/OurStoryPage";
 import VerifyCertPage from "./pages/VerifyCertPage";
 import JobsPortalPage from "./pages/JobsPortalPage";
+import StudentLmsPage from "./pages/StudentLmsPage";
 
 export default function App() {
   const [isSplashVisible, setIsSplashVisible] = useState(true);
@@ -162,9 +163,12 @@ export default function App() {
         ) : activePage === "jobs" ? (
           <JobsPortalPage
             openPage={openPage}
+            showToast={showToast}
             setCertQuery={setCertQuery}
             runCertificateLookup={runCertificateLookup}
           />
+        ) : activePage === "lms" ? (
+          <StudentLmsPage showToast={showToast} />
         ) : (
           <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20 text-center">
             <h2 className="text-2xl font-black text-[#3E0067] uppercase">

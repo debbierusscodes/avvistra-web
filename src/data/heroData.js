@@ -1,12 +1,12 @@
 export const HERO_DECK_CARDS = [
   {
     id: "deck-1",
-    tag: "Proven Impact",
+    tag: "Cohort 2026/27",
     stat: "250+",
-    title: "Students Trained Across Cohorts",
+    title: "Students Trained in Digital Skills",
     description:
-      "From our early Digital Marketing cohorts as Everything Debs Digital to Avvistra Digital Accelerator.",
-    footerLeft: "2022–2026",
+      "Equipping learners across our Digital Accelerator & Scholars cohorts with hands-on SEO and analytics skills.",
+    footerLeft: "Avvistra Scholars",
     footerRight: "Swipe card →",
     theme: "white",
   },
@@ -14,7 +14,7 @@ export const HERO_DECK_CARDS = [
     id: "deck-2",
     tag: "Career Outcomes",
     stat: "10+",
-    title: "Remote Job Placements",
+    title: "Candidates Linked to Remote Jobs",
     description:
       "Connecting trained, portfolio-ready graduates directly with remote-first teams and global contracts.",
     footerLeft: "Remote Placement",

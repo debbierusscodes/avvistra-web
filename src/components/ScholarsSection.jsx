@@ -173,8 +173,8 @@ export default function ScholarsSection({ openPage, showToast }) {
                 Meet Our Featured Cohort Scholars
               </h2>
               <p className="text-sm text-[#4B3B63] leading-relaxed">
-                Scroll down to watch the cohort cards stack—featuring 20
-                passionate learners in our one-month jumbo course on{" "}
+                Scroll down to see the Avvistra cohort 1 participants in our
+                one-month course on{" "}
                 <strong className="text-[#3E0067]">
                   Digital Marketing, Content Creation, and SEO Content Writing
                 </strong>
@@ -283,7 +283,7 @@ export default function ScholarsSection({ openPage, showToast }) {
                     onClick={() => openPage("lms")}
                     className="px-4 py-2 rounded-full text-xs font-extrabold bg-[#FFCE1F] text-[#181224]"
                   >
-                    Scholar LMS Login →
+                    LMS Login →
                   </button>
                   <button
                     type="button"

@@ -60,7 +60,7 @@ shrink-0"
           </button>
           {navBtn("lms", "Student LMS")}
           {navBtn("jobs", "Jobs")}
-          {navBtn("verify", "Verify Cert")}
+          {navBtn("verify", "Verify Certificate")}
         </nav>
         <div className="flex items-center gap-2.5">
           <button
@@ -70,7 +70,7 @@ shrink-0"
 text-xs font-extrabold bg-[#FFCE1F] hover:bg-[#f5be0b] text-[#181224] shadow-sm transition
 active:scale-95"
           >
-            Join Scholars
+            Enroll
             <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
           </button>
           <button
